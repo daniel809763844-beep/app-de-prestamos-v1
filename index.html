@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gestor de Préstamos (Local)</title>
+    <!-- Fuente de Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Hoja de Estilos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="contenedor-principal">
+        <!-- Header para Móviles -->
+        <header class="header-movil">
+            <button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1>Gestor Préstamos</h1>
+            <div></div>
+        </header>
+
+        <!-- Navegación Lateral -->
+        <nav class="nav-lateral" id="nav-lateral">
+            <h1>Gestor Préstamos</h1>
+            <button class="nav-btn active" data-target="vista-dashboard">📊 Dashboard</button>
+            <button class="nav-btn" data-target="vista-clientes">👥 Clientes</button>
+            <button class="nav-btn" data-target="vista-prestamos">💰 Préstamos</button>
+            <button class="nav-btn" data-target="vista-carteras">📁 Carteras</button>
+            <button class="nav-btn" data-target="vista-documentos">📄 Documentos</button>
+            <button class="nav-btn" data-target="vista-finanzas">🏦 Finanzas</button>
+            <button class="nav-btn" data-target="vista-reportes">📈 Reportes</button>
+        </nav>
+        <!-- Contenido Principal -->
+        <main class="contenido-principal">
+            
+            <!-- Vista Dashboard -->
+            <div id="vista-dashboard" class="vista-modulo active">
+                <h2>Panel de Control</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card prestamos">
+                        <p>Total Préstamos</p>
+                        <h3 id="dash-total-prestamos">0</h3>
+                    </div>
+                    <div class="dashboard-card clientes">
+                        <p>Clientes Activos</p>
+                        <h3 id="dash-clientes-activos">0</h3>
+                    </div>
+                    <div class="dashboard-card mora">
+                        <p>En Mora</p>
+                        <h3 id="dash-en-mora">0</h3>
+                    </div>
+                    <div class="dashboard-card cobranza">
+                        <p>Cobranza del Mes</p>
+                        <h3 id="dash-cobranza-mes">$0</h3>
+                    </div>
+                </div>
+                <div class="seccion-tabla">
+                    <h3>Préstamos Recientes</h3>
+                    <div class="tabla-movil tabla-desktop">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Deudor</th>
+                                    <th>Monto</th>
+                                    <th>Próximo Pago</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dash-prestamos-recientes">
+                                <!-- Se llena con JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tarjeta-container">
+                        <div id="dash-prestamos-recientes-tarjetas">
+                            <!-- Se llena con JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista Clientes -->
+            <div id="vista-clientes" class="vista-modulo">
+                <div class="seccion-formulario">
+                    <h2>Añadir Nuevo Cliente</h2>
+                    <form id="cliente-form">
+                        <div class="formulario-grid">
+                            <div class="grupo-formulario">
+                                <label for="cliente-nombre">Nombre Completo</label>
+                                <input type="text" id="cliente-nombre" required>
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="cliente-dni">DNI / Cédula</label>
+                                <input type="text" id="cliente-dni" required>
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="cliente-telefono">Teléfono</label>
+                                <input type="tel" id="cliente-telefono">
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="cliente-email">Email</label>
+                                <input type="email" id="cliente-email">
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="cliente-direccion">Dirección</label>
+                                <input type="text" id="cliente-direccion">
+                            </div>
+                        </div>
+                        <button type="submit" class="boton boton-primario">
+                            <i class="fas fa-user-plus"></i> Registrar Cliente
+                        </button>
+                    </form>
+                </div>
+                <div class="seccion-tabla">
+                    <h2>Lista de Clientes</h2>
+                    <div class="tabla-movil tabla-desktop">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>DNI</th>
+                                    <th>Teléfono</th>
+                                    <th>Email</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-clientes">
+                                <!-- Se llena con JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tarjeta-container">
+                        <div id="tabla-clientes-tarjetas">
+                            <!-- Se llena con JS -->
+                        </div>
+                    </div>
+                    <p id="mensaje-vacio-clientes" class="mensaje-vacio">No hay clientes registrados.</p>
+                </div>
+            </div>
+
+            <!-- Vista Préstamos -->
+            <div id="vista-prestamos" class="vista-modulo">
+                <div class="seccion-formulario">
+                    <h2>Crear Nuevo Préstamo</h2>
+                    <form id="prestamo-form">
+                        <div class="formulario-grid">
+                            <div class="grupo-formulario">
+                                <label for="prestamo-cliente">Cliente</label>
+                                <select id="prestamo-cliente" required>
+                                    <option value="">Selecciona un cliente...</option>
+                                </select>
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="prestamo-cartera">Cartera</label>
+                                <select id="prestamo-cartera" required>
+                                    <option value="">Selecciona una cartera...</option>
+                                </select>
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="prestamo-monto">Monto (DOP)</label>
+                                <input type="number" id="prestamo-monto" required min="0.01" step="0.01" placeholder="Ej: 50000">
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="prestamo-tasa">Tasa de Interés Mensual (%)</label>
+                                <input type="number" id="prestamo-tasa" required min="0" step="0.01">
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="prestamo-plazo">Plazo (Meses)</label>
+                                <input type="number" id="prestamo-plazo" required min="1">
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="prestamo-frecuencia">Frecuencia de Pago</label>
+                                <select id="prestamo-frecuencia">
+                                    <option value="mensual">Mensual</option>
+                                    <option value="quincenal">Quincenal</option>
+                                    <option value="semanal">Semanal</option>
+                                </select>
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="prestamo-mora">Porcentaje de Mora (%)</label>
+                                <input type="number" id="prestamo-mora" min="0" step="0.01" value="5">
+                            </div>
+                        </div>
+                        <button type="submit" class="boton boton-exito">
+                            <i class="fas fa-plus-circle"></i> Crear Préstamo
+                        </button>
+                    </form>
+                </div>
+                <div class="seccion-tabla">
+                    <h2>Lista de Préstamos</h2>
+                    <p style="font-size:0.9em; color: var(--color-texto-claro);">Haz clic en una fila para ver el historial de pagos.</p>
+                    <div class="tabla-movil tabla-desktop">
+                        <table id="tabla-prestamos">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Monto</th>
+                                    <th>Cuota</th>
+                                    <th>Saldo</th>
+                                    <th>Cant. Cuotas</th>
+                                    <th>Restantes</th>
+                                    <th>Próximo Pago</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpo-tabla-prestamos">
+                                <!-- Se llena con JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tarjeta-container">
+                        <div id="cuerpo-tabla-prestamos-tarjetas">
+                            <!-- Se llena con JS -->
+                        </div>
+                    </div>
+                    <p id="mensaje-vacio-prestamos" class="mensaje-vacio">No hay préstamos registrados.</p>
+                </div>
+
+                <!-- SECCIÓN PARA HISTORIAL DE PAGOS -->
+                <div id="seccion-historial-pagos" class="seccion-tabla" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 id="titulo-historial-pagos">Historial de Pagos</h2>
+                        <button class="boton boton-secundario boton-pequeno" onclick="cerrarHistorialPagos()">Cerrar</button>
+                    </div>
+                    <div class="tabla-movil">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fecha de Pago</th>
+                                    <th>Monto Pagado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-historial-pagos">
+                                <!-- Se llena con JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Contenedor de tarjetas para Historial en Móvil -->
+                    <div id="tabla-historial-pagos-tarjetas" class="tarjeta-container">
+                        <!-- Se llena con JS -->
+                    </div>
+                    <p id="mensaje-vacio-historial" class="mensaje-vacio">No hay pagos registrados para este préstamo.</p>
+                </div>
+            </div>
+
+            <!-- Vista Carteras -->
+            <div id="vista-carteras" class="vista-modulo">
+                 <div class="seccion-formulario">
+                    <h2>Crear Nueva Cartera</h2>
+                    <form id="cartera-form">
+                        <div class="formulario-grid">
+                            <div class="grupo-formulario">
+                                <label for="cartera-nombre">Nombre de la Cartera</label>
+                                <input type="text" id="cartera-nombre" required>
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="cartera-descripcion">Descripción</label>
+                                <input type="text" id="cartera-descripcion">
+                            </div>
+                        </div>
+                        <button type="submit" class="boton boton-primario">
+                            <i class="fas fa-folder-plus"></i> Crear Cartera
+                        </button>
+                    </form>
+                </div>
+                <div class="seccion-tabla">
+                    <h2>Lista de Carteras</h2>
+                    <div class="tabla-movil tabla-desktop">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Descripción</th>
+                                    <th>Nº Préstamos</th>
+                                    <th>Monto Total Invertido</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-carteras">
+                                <!-- Se llena con JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tarjeta-container">
+                        <div id="tabla-carteras-tarjetas">
+                            <!-- Se llena con JS -->
+                        </div>
+                    </div>
+                    <p id="mensaje-vacio-carteras" class="mensaje-vacio">No hay carteras registradas.</p>
+                </div>
+            </div>
+            
+            <!-- Vista Documentos -->
+            <div id="vista-documentos" class="vista-modulo">
+                <div class="seccion-formulario">
+                    <h2>Generador de Documentos</h2>
+                    <p>Selecciona un préstamo para generar su contrato o tabla de amortización.</p>
+                    <div class="formulario-grid">
+                        <div class="grupo-formulario">
+                            <label for="doc-prestamo">Seleccionar Préstamo</label>
+                            <select id="doc-prestamo">
+                                <!-- Se llena con JS -->
+                            </select>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="boton boton-secundario" onclick="generarContrato()">
+                            <i class="fas fa-file-contract"></i> Generar Contrato
+                        </button>
+                        <button class="boton boton-secundario" onclick="generarTablaAmortizacion()">
+                            <i class="fas fa-table"></i> Generar Tabla de Amortización
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista Finanzas -->
+            <div id="vista-finanzas" class="vista-modulo">
+                <div class="seccion-formulario">
+                    <h2>Registrar Movimiento Financiero</h2>
+                    <form id="movimiento-form">
+                        <div class="formulario-grid">
+                            <div class="grupo-formulario">
+                                <label for="mov-tipo">Tipo</label>
+                                <select id="mov-tipo" required>
+                                    <option value="ingreso">Ingreso</option>
+                                    <option value="egreso">Egreso</option>
+                                </select>
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="mov-cuenta">Cuenta</label>
+                                <select id="mov-cuenta" required>
+                                    <option value="caja-general">Caja General</option>
+                                    <option value="banco-xyz">Banco XYZ</option>
+                                </select>
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="mov-monto">Monto (DOP)</label>
+                                <input type="number" id="mov-monto" required min="0.01" step="0.01">
+                            </div>
+                            <div class="grupo-formulario">
+                                <label for="mov-concepto">Concepto</label>
+                                <input type="text" id="mov-concepto" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="boton boton-primario">
+                            <i class="fas fa-money-bill-wave"></i> Registrar Movimiento
+                        </button>
+                    </form>
+                </div>
+                <div class="seccion-tabla">
+                    <h2>Historial de Movimientos</h2>
+                    <div class="tabla-movil tabla-desktop">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Tipo</th>
+                                    <th>Cuenta</th>
+                                    <th>Concepto</th>
+                                    <th>Monto</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-movimientos">
+                                <!-- Se llena con JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tarjeta-container">
+                        <div id="tabla-movimientos-tarjetas">
+                            <!-- Se llena con JS -->
+                        </div>
+                    </div>
+                    <p id="mensaje-vacio-movimientos" class="mensaje-vacio">No hay movimientos registrados.</p>
+                </div>
+            </div>
+
+            <!-- Vista Reportes -->
+            <div id="vista-reportes" class="vista-modulo">
+                <h2>Generador de Reportes</h2>
+                <div class="seccion-formulario">
+                    <p>Selecciona un reporte para generarlo. Se abrirá en una nueva ventana para que puedas imprimirlo o guardarlo.</p>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <button class="boton boton-info" onclick="generarReporte('prestamos-activos')">
+                            <i class="fas fa-chart-line"></i> Reporte de Préstamos Activos
+                        </button>
+                        <button class="boton boton-info" onclick="generarReporte('clientes-mora')">
+                            <i class="fas fa-exclamation-triangle"></i> Reporte de Clientes en Mora
+                        </button>
+                        <button class="boton boton-info" onclick="generarReporte('carteras')">
+                            <i class="fas fa-folder-open"></i> Reporte de Carteras
+                        </button>
+                        <button class="boton boton-info" onclick="generarReporte('movimientos')">
+                            <i class="fas fa-exchange-alt"></i> Reporte de Movimientos Financieros
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        
+        <!-- Botones Flotantes para Acciones Rápidas -->
+        <button class="boton-flotante" id="btn-flotante-nuevo-prestamo" style="display: none;">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+
+    <!-- Script Principal -->
+    <script src="script.js"></script>
+</body>
+</html>
